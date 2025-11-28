@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ドイツ語 単語クイズ</title>
+<style>
+body{font-family:system-ui;background:#0f1720;color:#e6eef3;margin:0;padding:20px}
+.card{background:#0b1220;padding:16px;border-radius:12px;margin-top:12px}
+button,input,select{padding:10px;border-radius:8px;border:0;font-size:16px}
+button{background:#0ea5a0;font-weight:700}
+.ghost{background:none;border:1px solid #555;color:#aaa}
+.big{font-size:22px}
+.ok{color:#10b981}.bad{color:#ef4444}
+</style>
+</head>
+<body>
+
+<h2>ドイツ語・単語クイズ</h2>
+
+<div class="card">
+<select id="mode">
+<option value="jp">日本語 → ドイツ語</option>
+<option value="article">冠詞のみ</option>
+</select>
+</div>
+
+<div class="card big" id="q"></div>
+
+<div class="card">
+<input id="a" placeholder="答えを入力">
+<div>
+<button onclick="check()">判定</button>
+<button class="ghost" onclick="next()">次へ</button>
+</div>
+<div id="f"></div>
+</div>
+
+<script>
+const vocab=[
+{jp:"玄関のドア",de:"die Haustür"},
+{jp:"鍵",de:"der Schlüssel"},
+{jp:"窓",de:"das Fenster"},
+{jp:"壁",de:"die Wand"},
+{jp:"屋根",de:"das Dach"},
+{jp:"屋根裏",de:"der Dachboden"},
+{jp:"階段",de:"die Treppe"},
+{jp:"地下室",de:"der Keller"},
+{jp:"バルコニー",de:"der Balkon"},
+{jp:"暖炉",de:"der Kamin"},
+
+{jp:"ほうき",de:"der Besen"},
+{jp:"ほこり",de:"der Staub"},
+{jp:"掃除機",de:"der Staubsauger"},
+{jp:"ゴミ箱",de:"der Abfallkorb"},
+{jp:"バケツ",de:"der Eimer"},
+{jp:"シャベル",de:"die Schaufel"},
+{jp:"ちりとり",de:"die Kehrschaufel"},
+
+{jp:"庭",de:"der Garten"},
+{jp:"じょうろ",de:"die Gießkanne"},
+{jp:"生け垣",de:"die Hecke"},
+{jp:"ブランコ",de:"die Schaukel"},
+
+{jp:"郵便受け",de:"der Briefkasten"},
+{jp:"新聞",de:"die Zeitung"},
+{jp:"雑誌",de:"die Zeitschrift"},
+{jp:"紙",de:"das Papier"},
+{jp:"ノート",de:"das Heft"},
+{jp:"鉛筆",de:"der Bleistift"},
+{jp:"ボールペン",de:"der Kugelschreiber"},
+{jp:"はさみ",de:"die Schere"},
+{jp:"ホッチキス",de:"das Heftgerät"},
+{jp:"消しゴム",de:"der Radiergummi"},
+{jp:"プリンター",de:"der Drucker"},
+{jp:"電卓",de:"der Taschenrechner"}
+];
+
+let pool=[...vocab],current;
+function shuffle(){pool.sort(()=>Math.random()-0.5)}
+function next(){
+if(pool.length===0){pool=[...vocab];shuffle()}
+current=pool.pop();
+a.value="";
+if(mode.value==="jp") q.textContent=current.jp;
+if(mode.value==="article") q.textContent=current.de.split(" ")[1];
+}
+function check(){
+let user=a.value.trim().toLowerCase();
+let correct = mode.value==="article"
+? current.de.split(" ")[0]
+: current.de.toLowerCase();
+f.innerHTML = user===correct
+? "<div class='ok'>正解！</div>"
+: "<div class='bad'>不正解 → "+current.de+"</div>";
+}
+shuffle();next();
+</script>
+
+</body>
+</html>
